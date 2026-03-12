@@ -10,7 +10,7 @@ VL53L1X sensor3;
 
 // Set Constants and create variables
 const uint16_t PERIOD_MS = 20;
-// float D3; 
+// float Dist3; 
 
 
 float servo_center = 71;  //71
@@ -64,7 +64,7 @@ void setup() {
 
   sensor3.startContinuous(PERIOD_MS);
 
-  Serial.println(F("VL53L1X ready: D3, (Short mode)"));
+  Serial.println(F("VL53L1X ready: Dist3, (Short mode)"));
 
 }
 
@@ -78,11 +78,11 @@ void loop() {
   t_last = t_now;
 
   // Read sensor 3
-  float D3 = sensor3.read(100);  // can drop careful time readout as this one doesn't interfere?
+  float Dist3 = sensor3.read(PERIOD_MS);  // can drop careful time readout as this one doesn't interfere?
   if (sensor3.timeoutOccurred()) {
       Serial.println("sensor3 timeout!");
   }
-  D3 = min(D_max,D3);
+  Dist3 = min(D_max,Dist3);
 
 
   // // Read theta_set from Mega
@@ -107,7 +107,7 @@ void loop() {
   }
 
   // measure tilt angle theta from up-pointing dist sensor
-  float opposite = H0 - D3;
+  float opposite = H0 - Dist3;
   theta = -atan(opposite/angle_sensor_arm);
 
   // angle PID loop
@@ -135,8 +135,8 @@ void loop() {
   // myservo.write(servo_center);
 
   // serial monitor
-  Serial.print(F("\tD3:"));
-  Serial.print(D3);
+  Serial.print(F("\tDist3:"));
+  Serial.print(Dist3);
   Serial.print(F("\ttheta:"));
   Serial.print(theta*180/PI);
 
