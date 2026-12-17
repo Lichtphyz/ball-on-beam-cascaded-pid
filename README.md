@@ -126,6 +126,8 @@ Firmware depends on the Pololu [`VL53L1X`](https://github.com/pololu/vl53l1x-ard
 
 **A note on history:** this repository was assembled after the fact from archived project snapshots. Commits follow the order of development as reconstructed from the code itself; their dates are approximate.
 
+**A note on tools:** The project itself (design, firmware, modeling, and tuning) was done without coding agents or AI assistants, apart from occasional browser-based Google searches while debugging C++. An AI coding assistant was used only afterward, to assemble this repository and draft this README from the original project files.
+
 ## License
 
 [MIT](LICENSE)
