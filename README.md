@@ -7,9 +7,11 @@ A ball-balancing seesaw in which the beam is tilted **not** by a motor at the pi
   <img src="docs/img/counterweight_rack_pinion.jpg" width="49%" alt="Servo-driven rack-and-pinion counterweight under the beam">
 </p>
 
-**Team:** Meshi Shachaf (mechanical design and fabrication, including the counterweight rack-and-pinion system) and Daniel Licht (control software, sensing, and tuning). The modeling and testing work was shared.
+**Team:** Meshi Shachaf (mechanical design and fabrication, including the counterweight rack-and-pinion system, and project documentation) and Daniel Licht (control software, sensing, and tuning). The modeling and testing work was shared.
 
 **Outcome in brief:** The system met its goals. It positioned the ball at commanded setpoints and rejected disturbances using the full cascaded architecture. However, it was not reliable. It sat very close to the edge of stability, and its performance was limited mainly by how far and how fast the counterweight could move. This README focuses on how we got there and what we learned, more than on the final numbers.
+
+**Doing it the hard way, on purpose:** The ball rolls on top of a fully exposed, flat two-rail beam. We knew from the start that an enclosed beam, a concave beam, or a proper track for the ball would have been easier to sense and more stable to control. We chose the exposed design anyway, to push the limits of what we could control and to challenge ourselves.
 
 ---
 
@@ -98,7 +100,7 @@ The settling behavior matched surprisingly well. Amplitude and oscillation perio
 ## What we would change
 
 1. **Faster counterweight, with more travel.** This was the biggest limit on performance. A lighter mass that can move farther and faster would give the inner loop much more authority, and the simulation pointed at this from the start.
-2. **A concave beam.** A curved track makes the ball run away more slowly, which makes the open-loop plant less unstable. It would also keep the ball on the track and presenting a more consistent target to the sensors.
+2. **A concave beam.** This is the easier option we deliberately passed up at the start. A curved track makes the ball run away more slowly, which makes the open-loop plant less unstable. It would also keep the ball on the track and presenting a more consistent target to the sensors.
 3. **Tighter loop timing.** Reduce serial overhead between the boards and push the overall control rate above ~12 Hz.
 
 ## Repository layout
